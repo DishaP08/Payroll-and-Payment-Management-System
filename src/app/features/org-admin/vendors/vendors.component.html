@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="header">
+    <h1 class="page-title">Manage Vendors</h1>
+    <button mat-raised-button color="primary" (click)="openAddVendorDialog()">
+      <mat-icon>add</mat-icon> Register Vendor
+    </button>
+  </div>
+  <div *ngIf="isLoading" class="spinner-container"><mat-spinner></mat-spinner></div>
+  <table mat-table [dataSource]="dataSource" class="full-width-table mat-elevation-z8" *ngIf="!isLoading">
+    <ng-container matColumnDef="vendorName"><th mat-header-cell *matHeaderCellDef> Name </th><td mat-cell *matCellDef="let v">{{v.vendorName}}</td></ng-container>
+    <ng-container matColumnDef="vendorEmail"><th mat-header-cell *matHeaderCellDef> Email </th><td mat-cell *matCellDef="let v">{{v.vendorEmail}}</td></ng-container>
+    <ng-container matColumnDef="serviceType"><th mat-header-cell *matHeaderCellDef> Service </th><td mat-cell *matCellDef="let v">{{v.serviceType}}</td></ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+<ng-template #vendorDialogTemplate>
+  <h2 mat-dialog-title>Register New Vendor</h2>
+  <mat-dialog-content [formGroup]="vendorForm" class="dialog-form">
+    <mat-form-field><mat-label>Vendor Name</mat-label><input matInput formControlName="vendorName"></mat-form-field>
+    <mat-form-field><mat-label>Email</mat-label><input matInput formControlName="vendorEmail"></mat-form-field>
+    <mat-form-field><mat-label>Service Type</mat-label><input matInput formControlName="serviceType" placeholder="e.g., Software, Consulting"></mat-form-field>
+    <mat-form-field><mat-label>Set Initial Password</mat-label><input matInput type="password" formControlName="password"></mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="vendorForm.invalid">Register</button>
+  </mat-dialog-actions>
+</ng-template>

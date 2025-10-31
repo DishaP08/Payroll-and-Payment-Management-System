@@ -1,0 +1,17 @@
+html, body { height: 100%; }
+body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; background-color: #fafafa; }
+.container { padding: 24px; }
+.mat-mdc-form-field { width: 100%; }
+.full-width-table { width: 100%; }
+.page-title { margin-bottom: 20px; }
+.action-buttons { display: flex; gap: 8px; }
+.mat-mdc-snack-bar-container.success-snackbar {
+  --mdc-snackbar-container-color: #4CAF50;
+  --mat-mdc-snack-bar-button-color: #fff;
+  --mdc-snackbar-supporting-text-color: #fff;
+}
+.mat-mdc-snack-bar-container.error-snackbar {
+  --mdc-snackbar-container-color: #F44336;
+  --mat-mdc-snack-bar-button-color: #fff;
+  --mdc-snackbar-supporting-text-color: #fff;
+}

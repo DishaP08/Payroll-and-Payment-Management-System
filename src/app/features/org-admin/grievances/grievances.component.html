@@ -1,0 +1,55 @@
+<div class="container">
+  <h1 class="page-title">Employee Grievances</h1>
+  <p class="subtitle">Review and resolve salary slip issues raised by employees.</p>
+  
+  <div *ngIf="isLoading" class="spinner-container"><mat-spinner></mat-spinner></div>
+  
+  <div *ngIf="!isLoading && dataSource.length === 0" class="empty-state">
+    <mat-icon class="empty-icon">check_circle_outline</mat-icon>
+    <p>There are no active grievances from employees.</p>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="full-width-table mat-elevation-z8" *ngIf="!isLoading && dataSource.length > 0">
+    <ng-container matColumnDef="employeeName"><th mat-header-cell *matHeaderCellDef> Employee </th><td mat-cell *matCellDef="let g">{{g.employeeName}}</td></ng-container>
+    <ng-container matColumnDef="period"><th mat-header-cell *matHeaderCellDef> Pay Period </th><td mat-cell *matCellDef="let g">{{months[g.month - 1]}} {{g.year}}</td></ng-container>
+    <ng-container matColumnDef="message"><th mat-header-cell *matHeaderCellDef> Issue Description </th><td mat-cell *matCellDef="let g">{{g.message}}</td></ng-container>
+    <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef> Status </th><td mat-cell *matCellDef="let g"><mat-chip [color]="getStatusColor(g.status)" selected>{{g.status}}</mat-chip></td></ng-container>
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let g">
+        <button mat-flat-button color="primary" (click)="openResolveDialog(g)" *ngIf="g.status === 'PENDING'">
+          <mat-icon>edit</mat-icon> Resolve
+        </button>
+        <span *ngIf="g.status !== 'PENDING'">{{ g.remark }}</span>
+      </td>
+    </ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+
+<!-- Resolve Grievance Dialog -->
+<ng-template #resolveDialogTemplate>
+  <h2 mat-dialog-title>Resolve Grievance</h2>
+  <mat-dialog-content [formGroup]="resolveForm" *ngIf="selectedGrievance" class="dialog-form">
+    <p><strong>Employee:</strong> {{ selectedGrievance.employeeName }}</p>
+    <p><strong>Issue:</strong> "{{ selectedGrievance.message }}"</p>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Action</mat-label>
+      <mat-select formControlName="status">
+        <mat-option value="RESOLVED">Mark as Resolved</mat-option>
+        <mat-option value="REJECTED">Reject Grievance</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Remark / Explanation</mat-label>
+      <textarea matInput formControlName="remark" rows="3" placeholder="Explain the resolution or reason for rejection."></textarea>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="resolveForm.invalid">Submit Resolution</button>
+  </mat-dialog-actions>
+</ng-template>

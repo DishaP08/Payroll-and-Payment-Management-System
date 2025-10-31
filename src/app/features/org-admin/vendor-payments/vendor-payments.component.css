@@ -1,0 +1,19 @@
+.spinner-container, .empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  color: grey;
+}
+.empty-icon {
+  font-size: 48px;
+  width: 48px;
+  height: 48px;
+  margin-bottom: 16px;
+}
+.subtitle {
+  color: grey;
+  margin-top: -16px;
+  margin-bottom: 24px;
+}

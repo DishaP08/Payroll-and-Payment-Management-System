@@ -1,0 +1,29 @@
+<div class="container">
+  <div class="header">
+    <h1 class="page-title">My Projects</h1>
+    <button mat-raised-button color="primary" (click)="openAddProjectDialog()">
+      <mat-icon>add</mat-icon> Submit New Project
+    </button>
+  </div>
+  <div *ngIf="isLoading" class="spinner-container"><mat-spinner></mat-spinner></div>
+  <table mat-table [dataSource]="dataSource" class="full-width-table mat-elevation-z8" *ngIf="!isLoading">
+    <ng-container matColumnDef="projectTitle"><th mat-header-cell *matHeaderCellDef> Title </th><td mat-cell *matCellDef="let item"> {{item.projectTitle}} </td></ng-container>
+    <ng-container matColumnDef="estimatedAmount"><th mat-header-cell *matHeaderCellDef> Est. Amount </th><td mat-cell *matCellDef="let item"> {{item.estimatedAmount | currency:'INR'}} </td></ng-container>
+    <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef> Status </th><td mat-cell *matCellDef="let item"><mat-chip [color]="getStatusColor(item.statuss)" selected>{{item.statuss}}</mat-chip></td></ng-container>
+    <ng-container matColumnDef="createdAt"><th mat-header-cell *matHeaderCellDef> Submitted </th><td mat-cell *matCellDef="let item"> {{item.createdAt | date:'medium'}} </td></ng-container>
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+<ng-template #projectDialogTemplate>
+  <h2 mat-dialog-title>New Project Request</h2>
+  <mat-dialog-content [formGroup]="projectForm">
+    <mat-form-field><mat-label>Project Title</mat-label><input matInput formControlName="projectTitle"></mat-form-field>
+    <mat-form-field><mat-label>Estimated Budget</mat-label><input matInput type="number" formControlName="estimatedAmount"></mat-form-field>
+    <mat-form-field><mat-label>Description</mat-label><textarea matInput formControlName="description" rows="4"></textarea></mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="projectForm.invalid">Submit</button>
+  </mat-dialog-actions>
+</ng-template>

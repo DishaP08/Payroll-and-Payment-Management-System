@@ -1,0 +1,19 @@
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.spinner-container { text-align: center; padding: 50px; }
+.mat-expansion-panel { margin-bottom: 10px; }
+.batch-details { display: flex; gap: 20px; padding-top: 16px; }
+.employee-list { flex: 1; border: 1px solid #eee; padding: 10px; border-radius: 4px; }
+.employee-list.skipped { border-color: #f44336; }
+.employee-list h4 { margin-top: 0; }
+
+.rejection-reason {
+  padding: 16px;
+  background-color: #fff3f3; /* Light red background */
+  border-top: 1px solid #ffcdd2; /* Red top border */
+  margin-top: 16px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: #c62828; /* Dark red text */
+  font-size: 0.9em;
+}

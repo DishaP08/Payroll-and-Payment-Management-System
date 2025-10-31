@@ -1,0 +1,30 @@
+import { Routes } from '@angular/router';
+import { DashboardComponent } from './dashboard/dashboard.component';
+import { DepartmentsComponent } from './departments/departments.component';
+import { EmployeesComponent } from './employees/employees.component';
+import { ClientsComponent } from './clients/clients.component';
+import { VendorsComponent } from './vendors/vendors.component';
+import { PayrollComponent } from './payroll/payroll.component';
+import { RolesComponent } from './roles/roles.component';
+import { ClientProjectsComponent } from './client-projects/client-projects.component';
+import { VendorProjectsComponent } from './vendor-projects/vendor-projects.component';
+import { VendorPaymentsComponent } from './vendor-payments/vendor-payments.component';
+import { GrievancesComponent } from './grievances/grievances.component';
+import { AttendanceComponent } from './attendance/attendance.component';
+import { BulkUploadComponent } from './bulk-upload/bulk-upload.component';
+export const ORG_ADMIN_ROUTES: Routes = [
+  { path: 'dashboard', component: DashboardComponent },
+  { path: 'departments', component: DepartmentsComponent },
+  { path: 'roles', component: RolesComponent },
+  { path: 'employees', component: EmployeesComponent },
+  { path: 'clients', component: ClientsComponent },
+    { path: 'client-projects', component: ClientProjectsComponent },
+    { path: 'vendor-projects', component: VendorProjectsComponent },
+    { path: 'vendor-payments', component: VendorPaymentsComponent }, 
+     { path: 'grievances', component: GrievancesComponent },
+      { path: 'attendance', component: AttendanceComponent },
+       { path: 'bulk-upload', component: BulkUploadComponent },
+  { path: 'vendors', component: VendorsComponent },
+  { path: 'payroll', component: PayrollComponent },
+  { path: '', redirectTo: 'dashboard', pathMatch: 'full' }
+];

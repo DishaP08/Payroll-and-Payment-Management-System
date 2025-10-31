@@ -1,0 +1,30 @@
+.spinner-container, .empty-state {
+  text-align: center;
+  padding: 50px;
+}
+.empty-state {
+  color: grey;
+}
+.button-spinner {
+  margin: 0 12px;
+}
+
+/* --- NEW STYLES FOR FILTER --- */
+.filter-card {
+  margin-bottom: 24px;
+}
+
+.filter-controls {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+}
+
+.filter-field {
+  flex: 1 1 200px; /* Allow fields to grow but have a base size */
+}
+
+/* To hide the extra space under the form fields in the card */
+.filter-card .mat-mdc-form-field-subscript-wrapper {
+  display: none;
+}

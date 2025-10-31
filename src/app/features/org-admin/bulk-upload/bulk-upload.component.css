@@ -1,0 +1,25 @@
+.upload-card {
+  max-width: 800px;
+  margin: 0 auto 24px auto;
+}
+.file-inputs {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.file-input-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+.file-name {
+  font-style: italic;
+  color: grey;
+}
+.submit-spinner {
+  margin-right: 8px;
+}
+.results-card {
+  max-width: 800px;
+  margin: auto;
+}

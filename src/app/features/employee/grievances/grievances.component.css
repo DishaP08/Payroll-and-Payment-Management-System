@@ -1,0 +1,4 @@
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.spinner-container, .empty-state { text-align: center; padding: 50px; }
+.empty-state { color: grey; }
+.grievance-form { display: flex; flex-direction: column; gap: 10px; }

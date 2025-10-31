@@ -1,0 +1,76 @@
+<p>grievances works!</p>
+<div class="container">
+  <div class="header">
+    <h1 class="page-title">My Grievances</h1>
+    <button mat-raised-button color="primary" (click)="openRaiseGrievanceDialog()">
+      <mat-icon>add_comment</mat-icon> Raise a New Grievance
+    </button>
+  </div>
+
+  <div *ngIf="isLoading" class="spinner-container"><mat-spinner></mat-spinner></div>
+  <div *ngIf="!isLoading && dataSource.length === 0" class="empty-state">
+    <p>You have not raised any grievances.</p>
+  </div>
+
+  <table mat-table [dataSource]="dataSource" class="full-width-table mat-elevation-z8" *ngIf="!isLoading && dataSource.length > 0">
+    <!-- Period Column -->
+    <ng-container matColumnDef="period">
+      <th mat-header-cell *matHeaderCellDef> Period </th>
+      <td mat-cell *matCellDef="let item"> {{ getMonthName(item.month) }} {{ item.year }} </td>
+    </ng-container>
+
+    <!-- Message Column -->
+    <ng-container matColumnDef="message">
+      <th mat-header-cell *matHeaderCellDef> Issue </th>
+      <td mat-cell *matCellDef="let item"> {{ item.message }} </td>
+    </ng-container>
+
+    <!-- Status Column -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let item">
+        <mat-chip-listbox>
+          <mat-chip [color]="getStatusColor(item.status)" selected>{{ item.status }}</mat-chip>
+        </mat-chip-listbox>
+      </td>
+    </ng-container>
+
+    <!-- Remark Column -->
+    <ng-container matColumnDef="remark">
+      <th mat-header-cell *matHeaderCellDef> Admin Remark </th>
+      <td mat-cell *matCellDef="let item"> {{ item.remark || 'N/A' }} </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+  </table>
+</div>
+
+<!-- Raise Grievance Dialog Template -->
+<ng-template #grievanceDialogTemplate>
+  <h2 mat-dialog-title>Raise a New Grievance</h2>
+  <mat-dialog-content [formGroup]="grievanceForm" class="grievance-form">
+    <mat-form-field appearance="outline">
+      <mat-label>Salary Slip Year</mat-label>
+      <mat-select formControlName="year">
+        <mat-option *ngFor="let year of years" [value]="year">{{ year }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Salary Slip Month</mat-label>
+      <mat-select formControlName="month">
+        <mat-option *ngFor="let month of months" [value]="month.value">{{ month.viewValue }}</mat-option>
+      </mat-select>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Describe your issue</mat-label>
+      <textarea matInput formControlName="message" rows="4" maxlength="250"></textarea>
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="grievanceForm.invalid">Submit</button>
+  </mat-dialog-actions>
+</ng-template>

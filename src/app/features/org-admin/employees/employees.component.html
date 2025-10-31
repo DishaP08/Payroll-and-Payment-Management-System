@@ -1,0 +1,80 @@
+<div class="container">
+    <div class="header">
+        <h1 class="page-title">Manage Employees</h1>
+        <button mat-raised-button color="primary" (click)="openAddEmployeeDialog()">
+            <mat-icon>person_add</mat-icon> Add Employee
+        </button>
+    </div>
+    <!-- Table and other elements like departments component -->
+    <table mat-table [dataSource]="dataSource" class="full-width-table mat-elevation-z8">
+        <!-- Columns Definitions -->
+        <!-- <ng-container matColumnDef="empId">
+            <th mat-header-cell *matHeaderCellDef> ID </th>
+            <td mat-cell *matCellDef="let element"> {{element.empId}} </td>
+        </ng-container> -->
+        <ng-container matColumnDef="name">
+            <th mat-header-cell *matHeaderCellDef> Name </th>
+            <td mat-cell *matCellDef="let element"> {{element.name}} </td>
+        </ng-container>
+        <ng-container matColumnDef="email">
+            <th mat-header-cell *matHeaderCellDef> Email </th>
+            <td mat-cell *matCellDef="let element"> {{element.email}} </td>
+        </ng-container>
+        <ng-container matColumnDef="status">
+            <th mat-header-cell *matHeaderCellDef> Status </th>
+            <td mat-cell *matCellDef="let element"> {{element.status}} </td>
+        </ng-container>
+         <ng-container matColumnDef="remarks">
+            <th mat-header-cell *matHeaderCellDef> Bank Remarks </th>
+            <td mat-cell *matCellDef="let element"> {{element.remarks || 'N/A'}} </td>
+        </ng-container>
+        <ng-container matColumnDef="kycDocumentUrl">
+            <th mat-header-cell *matHeaderCellDef> KYC </th>
+            <td mat-cell *matCellDef="let element">
+                <a [href]="element.kycDocumentUrl" target="_blank" mat-icon-button color="primary"><mat-icon>description</mat-icon></a>
+            </td>
+        </ng-container>
+         <!-- THE FIX: Add the new Actions Column -->
+        <ng-container matColumnDef="actions">
+          <th mat-header-cell *matHeaderCellDef> Actions </th>
+          <td mat-cell *matCellDef="let element">
+            <button mat-icon-button color="warn" (click)="onDeleteEmployee(element.empId, element.name)" matTooltip="Delete Employee">
+              <mat-icon>delete</mat-icon>
+            </button>
+            <!-- You could add an Edit button here later -->
+          </td>
+        </ng-container>
+
+        <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+        <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+    </table>
+</div>
+
+<!-- Add Employee Dialog Template -->
+<ng-template #employeeDialogTemplate>
+    <h2 mat-dialog-title>Add New Employee</h2>
+    <mat-dialog-content [formGroup]="employeeForm">
+        <mat-form-field><mat-label>Full Name</mat-label><input matInput formControlName="name"></mat-form-field>
+        <mat-form-field><mat-label>Email</mat-label><input matInput formControlName="email"></mat-form-field>
+        <mat-form-field><mat-label>Password</mat-label><input matInput formControlName="password" type="password"></mat-form-field>
+        <mat-form-field><mat-label>Department</mat-label>
+            <mat-select formControlName="deptName">
+                <mat-option *ngFor="let dept of departments" [value]="dept.name">{{dept.name}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <mat-form-field><mat-label>Role</mat-label>
+            <mat-select formControlName="roleName">
+                <mat-option *ngFor="let role of roles" [value]="role.name">{{role.name}}</mat-option>
+            </mat-select>
+        </mat-form-field>
+        <div>
+            <button type="button" mat-stroked-button (click)="fileInput.click()">Choose KYC Document</button>
+            <input hidden #fileInput type="file" (change)="onFileSelected($event)">
+            <span style="margin-left: 8px;">{{selectedFile?.name || 'No file selected'}}</span>
+        </div>
+    </mat-dialog-content>
+    <mat-dialog-actions align="end">
+        <button mat-button mat-dialog-close>Cancel</button>
+        <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="employeeForm.invalid">Submit for Approval</button>
+    </mat-dialog-actions>
+</ng-template>

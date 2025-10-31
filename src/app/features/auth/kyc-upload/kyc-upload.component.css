@@ -1,0 +1,7 @@
+.kyc-container { display: flex; justify-content: center; align-items: center; height: 100vh; background-color: #f0f2f5; }
+mat-card { width: 100%; max-width: 500px; }
+.file-input-container { display: flex; align-items: center; gap: 16px; margin-bottom: 20px; }
+.file-name { font-style: italic; color: grey; }
+.w-100 { width: 100%; }
+.text-center { text-align: center; }
+mat-card-actions { display: flex; justify-content: center; margin-top: 16px; }

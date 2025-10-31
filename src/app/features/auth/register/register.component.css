@@ -1,0 +1,6 @@
+.register-container { display: flex; justify-content: center; align-items: center; min-height: 100vh; background-color: #f0f2f5; }
+mat-card { width: 100%; max-width: 450px; }
+mat-card-actions { display: flex; justify-content: center; margin-top: 16px; }
+.captcha-container { display: flex; justify-content: center; margin-bottom: 20px; }
+.w-100 { width: 100%; }
+.text-center { text-align: center; }

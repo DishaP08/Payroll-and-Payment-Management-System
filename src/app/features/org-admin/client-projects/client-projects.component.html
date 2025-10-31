@@ -1,0 +1,69 @@
+<div class="container">
+  <h1 class="page-title">Client Projects & Payments</h1>
+
+  <mat-tab-group animationDuration="0ms">
+    <!-- Projects Tab -->
+    <mat-tab label="Incoming Project Requests">
+      <div class="tab-content">
+        <div *ngIf="isProjectsLoading" class="spinner-container"><mat-spinner></mat-spinner></div>
+       <table mat-table [dataSource]="pendingProjectDataSource" class="full-width-table mat-elevation-z8" *ngIf="!isProjectsLoading">
+          <ng-container matColumnDef="projectTitle"><th mat-header-cell *matHeaderCellDef> Project Title </th><td mat-cell *matCellDef="let p">{{p.projectTitle}}</td></ng-container>
+          <ng-container matColumnDef="clientName"><th mat-header-cell *matHeaderCellDef> Client </th><td mat-cell *matCellDef="let p">{{p.clientName}}</td></ng-container>
+          <ng-container matColumnDef="estimatedAmount"><th mat-header-cell *matHeaderCellDef> Est. Budget </th><td mat-cell *matCellDef="let p">{{p.estimatedAmount | currency}}</td></ng-container>
+          <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef> Status </th><td mat-cell *matCellDef="let p"><mat-chip [color]="getStatusColor(p.statuss)" selected>{{p.statuss}}</mat-chip></td></ng-container>
+          <ng-container matColumnDef="actions">
+            <th mat-header-cell *matHeaderCellDef> Actions </th>
+            <td mat-cell *matCellDef="let p">
+              <button mat-flat-button color="primary" (click)="openPaymentRequestDialog(p)">
+                <mat-icon>payment</mat-icon> Send Payment Request
+              </button>
+            </td>
+          </ng-container>
+          <tr mat-header-row *matHeaderRowDef="projectColumns"></tr>
+          <tr mat-row *matRowDef="let row; columns: projectColumns;"></tr>
+        </table>
+
+        <div *ngIf="!isProjectsLoading && pendingProjectDataSource.length === 0" class="empty-state">
+            <p>No new project requests from clients are awaiting action.</p>
+        </div>
+      </div>
+    </mat-tab>
+
+    <!-- Payments Tab -->
+    <mat-tab label="Outgoing Payment Requests">
+      <div class="tab-content">
+        <div *ngIf="isPaymentsLoading" class="spinner-container"><mat-spinner></mat-spinner></div>
+        <table mat-table [dataSource]="paymentDataSource" class="full-width-table mat-elevation-z8" *ngIf="!isPaymentsLoading">
+            <ng-container matColumnDef="projectTitle"><th mat-header-cell *matHeaderCellDef> Project </th><td mat-cell *matCellDef="let p">{{p.projectTitle}}</td></ng-container>
+            <ng-container matColumnDef="clientName"><th mat-header-cell *matHeaderCellDef> Client </th><td mat-cell *matCellDef="let p">{{p.clientName}}</td></ng-container>
+            <ng-container matColumnDef="amount"><th mat-header-cell *matHeaderCellDef> Amount </th><td mat-cell *matCellDef="let p">{{p.amount | currency:'INR'}}</td></ng-container>
+            <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef> Status </th><td mat-cell *matCellDef="let p"><mat-chip [color]="getStatusColor(p.status)" selected>{{p.status}}</mat-chip></td></ng-container>
+            <ng-container matColumnDef="remarks">
+                <th mat-header-cell *matHeaderCellDef> Client Remarks </th>
+                <td mat-cell *matCellDef="let p"> {{ p.remarks || 'N/A' }} </td>
+            </ng-container>
+            <ng-container matColumnDef="requestDate"><th mat-header-cell *matHeaderCellDef> Sent On </th><td mat-cell *matCellDef="let p">{{p.requestDate | date:'medium'}}</td></ng-container>
+            <tr mat-header-row *matHeaderRowDef="paymentColumns"></tr>
+            <tr mat-row *matRowDef="let row; columns: paymentColumns;"></tr>
+        </table>
+      </div>
+    </mat-tab>
+  </mat-tab-group>
+</div>
+
+<!-- Payment Request Dialog -->
+<ng-template #paymentDialogTemplate>
+  <h2 mat-dialog-title>Send Payment Request</h2>
+  <mat-dialog-content [formGroup]="paymentForm" *ngIf="selectedProject">
+    <p><strong>Project:</strong> {{ selectedProject.projectTitle }}</p>
+    <p><strong>Client:</strong> {{ selectedProject.clientName }}</p>
+    <mat-form-field>
+      <mat-label>Payment Amount</mat-label>
+      <input matInput type="number" formControlName="amount">
+    </mat-form-field>
+  </mat-dialog-content>
+  <mat-dialog-actions align="end">
+    <button mat-button mat-dialog-close>Cancel</button>
+    <button mat-raised-button color="primary" [mat-dialog-close]="true" [disabled]="paymentForm.invalid">Send to Client</button>
+  </mat-dialog-actions>
+</ng-template>

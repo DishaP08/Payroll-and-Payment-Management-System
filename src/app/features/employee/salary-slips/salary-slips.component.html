@@ -1,0 +1,74 @@
+<div class="container">
+  <h1 class="page-title">My Salary Slips</h1>
+
+  <!-- NEW FILTER FORM -->
+  <mat-card class="filter-card mat-elevation-z2">
+    <mat-card-content [formGroup]="filterForm">
+      <div class="filter-controls">
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Filter by Year</mat-label>
+          <mat-select formControlName="year">
+            <mat-option *ngFor="let year of availableYears" [value]="year">{{ year }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <mat-form-field appearance="outline" class="filter-field">
+          <mat-label>Filter by Month</mat-label>
+          <mat-select formControlName="month">
+            <mat-option *ngFor="let month of months" [value]="month.value">{{ month.viewValue }}</mat-option>
+          </mat-select>
+        </mat-form-field>
+        
+        <button mat-stroked-button color="warn" (click)="clearFilters()" [disabled]="!filterForm.dirty">
+          <mat-icon>clear</mat-icon>
+          Clear
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+  <!-- END NEW FILTER FORM -->
+
+
+  <div *ngIf="isLoading" class="spinner-container">
+    <mat-spinner></mat-spinner>
+  </div>
+
+  <!-- Note the dataSource is now 'filteredDataSource' -->
+  <table mat-table [dataSource]="filteredDataSource" class="full-width-table mat-elevation-z8" *ngIf="!isLoading">
+    <!-- Period Column -->
+    <ng-container matColumnDef="period">
+      <th mat-header-cell *matHeaderCellDef> Pay Period </th>
+      <td mat-cell *matCellDef="let slip"> {{ getMonthName(slip.month) }} {{ slip.year }} </td>
+    </ng-container>
+
+    <!-- Status Column -->
+    <ng-container matColumnDef="status">
+      <th mat-header-cell *matHeaderCellDef> Status </th>
+      <td mat-cell *matCellDef="let slip"> {{ slip.status || 'Generated' }} </td>
+    </ng-container>
+
+    <!-- Actions Column -->
+    <ng-container matColumnDef="actions">
+      <th mat-header-cell *matHeaderCellDef> Actions </th>
+      <td mat-cell *matCellDef="let slip">
+        <button mat-flat-button color="primary" (click)="viewSlip(slip)" [disabled]="isDownloading[slip.slipId]">
+          <mat-spinner *ngIf="isDownloading[slip.slipId]" diameter="20" class="button-spinner"></mat-spinner>
+          <mat-icon *ngIf="!isDownloading[slip.slipId]">visibility</mat-icon>
+          <span *ngIf="!isDownloading[slip.slipId]">View Slip</span>
+        </button>
+      </td>
+    </ng-container>
+
+    <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+    <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+
+    <!-- Row shown when there's no data matching the filter -->
+    <tr class="mat-row" *matNoDataRow>
+        <td class="mat-cell" colspan="4">No salary slips found matching your filter.</td>
+    </tr>
+  </table>
+
+  <div *ngIf="!isLoading && allSlips.length === 0" class="empty-state">
+    <p>No salary slips are available for your account yet.</p>
+  </div>
+</div>

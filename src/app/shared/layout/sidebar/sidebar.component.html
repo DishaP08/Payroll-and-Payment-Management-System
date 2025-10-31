@@ -1,0 +1,153 @@
+<mat-nav-list>
+  <ng-container *ngIf="userRole$ | async as role">
+
+    <!-- Bank Admin Links -->
+    <ng-container *ngIf="role.includes('BANK_ADMIN')">
+      <h3 mat-subheader>Bank Admin Menu</h3>
+      <a mat-list-item routerLink="/bank-admin/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/bank-admin/pending-organizations" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>business</mat-icon>
+        <span matListItemTitle>Pending Orgs</span>
+      </a>
+      <a mat-list-item routerLink="/bank-admin/pending-employees" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Pending Employees</span>
+      </a>
+      <a mat-list-item routerLink="/bank-admin/pending-payments" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>payment</mat-icon>
+        <span matListItemTitle>Pending Payments</span>
+      </a>
+      <!-- In Bank Admin section -->
+<!-- <a mat-list-item routerLink="/bank-admin/pending-payments" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>payment</mat-icon>
+  <span matListItemTitle>Pending Payments</span>
+</a> -->
+<a mat-list-item routerLink="/bank-admin/payroll-approval" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>receipt_long</mat-icon>
+  <span matListItemTitle>Payroll Batches</span>
+</a>
+    </ng-container>
+
+    <!-- Org Admin Links -->
+    <ng-container *ngIf="role.includes('ORG_ADMIN')">
+      <h3 mat-subheader>Organization Menu</h3>
+      <a mat-list-item routerLink="/org-admin/dashboard" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>dashboard</mat-icon>
+        <span matListItemTitle>Dashboard</span>
+      </a>
+      <a mat-list-item routerLink="/org-admin/departments" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>corporate_fare</mat-icon>
+        <span matListItemTitle>Departments & Roles</span>
+      </a>
+      <a mat-list-item routerLink="/org-admin/employees" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>people</mat-icon>
+        <span matListItemTitle>Employees</span>
+      </a>
+      <a mat-list-item routerLink="/org-admin/bulk-upload" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>upload_file</mat-icon>
+        <span matListItemTitle>Bulk Upload</span>
+      </a>
+      <!-- In Org Admin section, after Employees -->
+<!-- <a mat-list-item routerLink="/org-admin/employees" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>people</mat-icon><span matListItemTitle>Employees</span>
+</a> -->
+<a mat-list-item routerLink="/org-admin/grievances" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>report_problem</mat-icon><span matListItemTitle>Grievances</span>
+</a>
+
+<!-- In Org Admin section, after Grievances -->
+<!-- <a mat-list-item routerLink="/org-admin/grievances" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>report_problem</mat-icon><span matListItemTitle>Grievances</span>
+</a> -->
+<a mat-list-item routerLink="/org-admin/attendance" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>event_available</mat-icon><span matListItemTitle>Attendance</span>
+</a>
+      <a mat-list-item routerLink="/org-admin/clients" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>handshake</mat-icon>
+        <span matListItemTitle>Clients</span>
+      </a>
+      <a mat-list-item routerLink="/org-admin/vendors" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>store</mat-icon>
+        <span matListItemTitle>Vendors</span>
+      </a>
+      <a mat-list-item routerLink="/org-admin/payroll" routerLinkActive="active-link">
+        <mat-icon matListItemIcon>payments</mat-icon>
+        <span matListItemTitle>Payroll</span>
+      </a>
+
+      <!-- In the Org Admin section -->
+<!-- <a mat-list-item routerLink="/org-admin/clients" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>handshake</mat-icon><span matListItemTitle>Clients</span>
+</a> -->
+<a mat-list-item routerLink="/org-admin/client-projects" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>assignment</mat-icon><span matListItemTitle>Client Projects</span>
+</a>
+
+<!-- In Org Admin section -->
+<!-- <a mat-list-item routerLink="/org-admin/vendors" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>store</mat-icon><span matListItemTitle>Vendors</span>
+</a> -->
+<a mat-list-item routerLink="/org-admin/vendor-projects" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>assignment_turned_in</mat-icon><span matListItemTitle>Vendor Services</span>
+</a>
+
+<!-- In Org Admin section -->
+<a mat-list-item routerLink="/org-admin/vendor-payments" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>approval</mat-icon><span matListItemTitle>Vendor Payments</span>
+</a>
+    </ng-container>
+
+    <!-- ... Bank Admin and Org Admin sections ... -->
+
+<!-- Employee Links -->
+<ng-container *ngIf="role.includes('EMPLOYEE')">
+   <h3 mat-subheader>Employee Menu</h3>
+  <a mat-list-item routerLink="/employee/dashboard" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>dashboard</mat-icon><span matListItemTitle>Dashboard</span>
+  </a>
+  <a mat-list-item routerLink="/employee/salary-slips" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>receipt_long</mat-icon><span matListItemTitle>Salary Slips</span>
+  </a>
+  <a mat-list-item routerLink="/employee/grievances" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>report_problem</mat-icon><span matListItemTitle>Grievances</span>
+  </a>
+</ng-container>
+
+<!-- ... Other roles ... -->
+ <!-- ... (Previous role sections) ... -->
+
+<!-- Client Links -->
+<ng-container *ngIf="role.includes('CLIENT')">
+   <h3 mat-subheader>Client Menu</h3>
+  <a mat-list-item routerLink="/client/dashboard" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>dashboard</mat-icon><span matListItemTitle>Dashboard</span>
+  </a>
+  <a mat-list-item routerLink="/client/projects" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>work</mat-icon><span matListItemTitle>My Projects</span>
+  </a>
+  <a mat-list-item routerLink="/client/payments" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>payment</mat-icon><span matListItemTitle>Payment Approvals</span>
+  </a>
+</ng-container>
+
+<!-- Vendor Links -->
+<ng-container *ngIf="role.includes('VENDOR')">
+   <h3 mat-subheader>Vendor Menu</h3>
+  <a mat-list-item routerLink="/vendor/dashboard" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>dashboard</mat-icon><span matListItemTitle>Dashboard</span>
+  </a>
+  <a mat-list-item routerLink="/vendor/payments" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>request_quote</mat-icon><span matListItemTitle>Payment Requests</span>
+  </a>
+  <!-- In Vendor section -->
+<a mat-list-item routerLink="/vendor/service-requests" routerLinkActive="active-link">
+  <mat-icon matListItemIcon>assignment_late</mat-icon><span matListItemTitle>Service Requests</span>
+</a>
+</ng-container>
+<!-- Change the routerLink for Departments to point to Roles, as it's a better parent view -->
+<a mat-list-item routerLink="/org-admin/roles" routerLinkActive="active-link">
+    <mat-icon matListItemIcon>corporate_fare</mat-icon><span matListItemTitle>Departments & Roles</span>
+</a>

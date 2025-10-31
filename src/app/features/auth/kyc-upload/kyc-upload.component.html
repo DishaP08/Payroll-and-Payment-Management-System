@@ -1,0 +1,22 @@
+<div class="kyc-container">
+  <mat-card>
+    <mat-card-title class="text-center">Complete Registration</mat-card-title>
+    <mat-card-subtitle>Enter the token from your email to upload your KYC document.</mat-card-subtitle>
+    <mat-card-content>
+      <form [formGroup]="kycForm" (ngSubmit)="onSubmit()">
+        <mat-form-field appearance="outline"><mat-label>Your Registered Email</mat-label><input matInput formControlName="email" type="email"></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>Your Password</mat-label><input matInput formControlName="password" type="password"></mat-form-field>
+        <mat-form-field appearance="outline"><mat-label>KYC Token (from Email)</mat-label><input matInput formControlName="token"></mat-form-field>
+        <div class="file-input-container">
+          <button mat-stroked-button color="primary" type="button" (click)="fileInput.click()"><mat-icon>attach_file</mat-icon>Choose KYC Document</button>
+          <input hidden #fileInput type="file" (change)="onFileSelected($event)">
+          <span class="file-name">{{ selectedFile?.name || 'No file chosen' }}</span>
+        </div>
+        <button class="w-100" mat-raised-button color="primary" type="submit" [disabled]="kycForm.invalid">Upload and Complete</button>
+      </form>
+    </mat-card-content>
+     <mat-card-actions>
+      <a routerLink="/auth/login">Back to Login</a>
+    </mat-card-actions>
+  </mat-card>
+</div>

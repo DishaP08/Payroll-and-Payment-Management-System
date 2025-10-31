@@ -1,0 +1,7 @@
+.roles-container { display: flex; gap: 24px; }
+.departments-list { flex: 1; min-width: 250px; max-width: 300px; }
+.roles-details { flex: 3; }
+.header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.sub-header { margin: 0 0 10px 0; color: #3f51b5; }
+.spinner-container, .empty-state { text-align: center; padding: 40px; }
+.role-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }

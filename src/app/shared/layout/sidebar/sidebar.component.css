@@ -1,0 +1,8 @@
+.active-link {
+    background-color: rgba(63, 81, 181, 0.15); /* Corresponds to primary color */
+    color: #3f51b5;
+    font-weight: bold;
+}
+.active-link .mat-icon {
+    color: #3f51b5;
+}

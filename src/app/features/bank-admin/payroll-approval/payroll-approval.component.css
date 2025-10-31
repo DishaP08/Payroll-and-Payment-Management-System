@@ -1,0 +1,16 @@
+.subtitle { color: grey; margin-top: -16px; margin-bottom: 24px; }
+.spinner-container, .empty-state {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 50px;
+  color: grey;
+}
+.empty-icon { font-size: 48px; width: 48px; height: 48px; margin-bottom: 16px; }
+.mat-expansion-panel { margin-bottom: 10px; }
+.batch-details { display: flex; gap: 20px; padding: 16px 0; }
+.employee-list { flex: 1; border: 1px solid #eee; padding: 10px; border-radius: 4px; }
+.employee-list.skipped { border-color: #f44336; }
+.employee-list h4 { margin-top: 0; }
+.mat-action-row { justify-content: flex-end; }
